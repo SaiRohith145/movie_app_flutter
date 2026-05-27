@@ -1,0 +1,71 @@
+import 'package:flutter/material.dart';
+import 'package:movie_app/components/movie_card.dart';
+import 'package:movie_app/providers/movie_provider.dart';
+import 'package:provider/provider.dart';
+
+void main() {
+  runApp(ChangeNotifierProvider(create: (context) => MovieProvider(),
+  child: const MyApp()));
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Flutter Demo',
+      theme: ThemeData(
+        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+      ),
+      home: Home(),
+    );
+  }
+}
+
+class Home extends StatefulWidget {
+  const Home({super.key});
+
+  @override
+  State<Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> {
+  
+  @override
+  void initState() {
+    // TODO: implement initState
+    Provider.of<MovieProvider>(context, listen: false).loadMovies(context);
+    super.initState();
+  }
+
+
+  @override
+  Widget build(BuildContext context) {
+    final movies = Provider.of<MovieProvider>(context);
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Movie"),
+      ),
+      body: Center(
+        child: ListView.builder(
+          itemCount: movies.movieList.length,
+          itemBuilder: (context, index){
+          final movie = movies.movieList[index];
+          // return ListTile(
+          //   title: Text(movie.title),
+          //   subtitle: Text(movie.director),
+          //   trailing: Icon(Icons.sunny),
+          //   leading: CircleAvatar(
+          //     child: Text(movie.title[0]),
+          //   ),
+          // );
+          return MovieCard(movie: movie);
+        }),
+      ),
+    );
+  }
+}
+
+
